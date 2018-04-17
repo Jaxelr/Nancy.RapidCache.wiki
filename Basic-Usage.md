@@ -48,8 +48,8 @@ namespace MyCustomWebApp
 ```
 
 The sample above caches the operation for 60 seconds. Noticed the usage of UtcNow instead of Datetime now, for the sake of consistency, internally the time measurement is kept with UTC. 
-
-Alternatively, you can add the AsCacheable method to the Response's Negotiator, like so:
+***
+Alternatively, you can add the AsCacheable method to the Response's Negotiator:
 
 ``` c#
 namespace MyCustomWebApp
@@ -70,3 +70,34 @@ namespace MyCustomWebApp
     }
 }
 ```
+
+### Caching all responses 
+
+Manually adding method by method the option of caching to the responses can get cumbersome very quickly, but Nancy allows us to add an item at the beginning of the pipeline to map the responses as cacheables on the bootstrapper:
+
+```c#
+namespace MyCustomWebApp
+{
+    public class ApplicationBootrapper : DefaultNancyBootstrapper
+    {
+        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        {
+            base.ApplicationStartup(container, pipelines);
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            
+             //Add to the pipeline the cacheable fluent methosd to all responses
+             pipelines.AfterRequest.AddItemToStartOfPipeline(ConfigureCache);
+        }
+
+        private void ConfigureCache(NancyContext context)
+        {
+            if (context.Response.StatusCode == HttpStatusCode.OK && context.Request.Method == "GET")
+            {
+                context.Response = context.Response.AsCacheable(DateTime.UtcNow.AddSeconds(30));
+            }
+        }
+    }
+}
+```
+
+This way we avoid verbose repetition.
