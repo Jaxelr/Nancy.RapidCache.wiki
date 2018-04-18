@@ -9,9 +9,13 @@ Currently targeting netstandard 1.6 and Nancy version 2.0.
 
 ## Documentation Overview
 
+* [[Home]]
 * [[Basic Usage]]
-* [[Default Keys]]
-* [[Custom Keys]]
-* [[Cache store]]
-* [[Disk Cache store]]
-* [[Redis Cache store]]
+* Keys
+   * [[Default Keys]]
+   * [[Custom Keys]]
+* Cache Store
+   * [[Default Cache Store|Cache Store]]
+   * [[Disk Cache Store]]
+   * [[Redis Cache Store]]
+   * [[Custom Cache Store]]
