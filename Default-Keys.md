@@ -1,4 +1,4 @@
-# Default Cache Keys
+# Usage of Request Keys for Caching
 
 By default, the cache uses the base url path as a key for returning an object from the cache, so for example the following urls:
 
