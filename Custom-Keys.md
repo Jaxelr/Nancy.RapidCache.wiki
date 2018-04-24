@@ -1,4 +1,4 @@
-# Defining custom keys for requests.
+# Defining custom keys for requests
 
 By default the Default Cache Generator allows you to key by certain options of the request([[See this link|Default-Keys]]), but if those weren't necessary as granular as required for your requests, Rapid.Cache allows you to extend to your needs the interface of key generator with a very simplistic interface:
 
@@ -28,5 +28,5 @@ Here is a sample usage:
     }
 ```
 
-This key would allow to cache only requests that contain the header "cacheable". The flexibility of Nancy allows us to get creative with the caching definition as needed.
+This key would allow to cache only requests that contain the header "Cacheable". The flexibility of Nancy allows us to get creative with the caching definition as needed.
 
