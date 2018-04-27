@@ -16,8 +16,11 @@ namespace MyCustomWebApp
         (TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines);
+
             //The Memory Cache is declared implicitly here.
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            this.EnableRapidCache(
+                container.Resolve<IRouteResolver>(), 
+                ApplicationPipelines);
         }
     }
 }
