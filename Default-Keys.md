@@ -20,10 +20,12 @@ namespace MyCustomWebApp
 {
     public class ApplicationBootrapper : DefaultNancyBootstrapper
     {
-        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        protected override void ApplicationStartup
+        (TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines);
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines, new[] { "query" });
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), 
+                 ApplicationPipelines, new[] { "query" });
         }
     }
 }
@@ -46,10 +48,12 @@ namespace MyCustomWebApp
 {
     public class ApplicationBootrapper : DefaultNancyBootstrapper
     {
-        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        protected override void ApplicationStartup
+        (TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines, new[] { "accept" });
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), 
+                 ApplicationPipelines);
         }
     }
 }
