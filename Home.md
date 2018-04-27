@@ -15,7 +15,7 @@ Currently targeting netstandard 1.6 and Nancy version 2.0.
    * [[Default Keys]]
    * [[Custom Keys]]
 * Cache Store
-   * [[Default Cache Store|Cache Store]]
+   * [[Default Cache Store]]
    * [[Disk Cache Store]]
    * [[Redis Cache Store]]
    * [[Custom Cache Store]]
