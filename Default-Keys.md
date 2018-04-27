@@ -22,8 +22,8 @@ namespace MyCustomWebApp
     {
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
-            base.ApplicationStartup(container, pipelines, new[] { "query" });
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            base.ApplicationStartup(container, pipelines);
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines, new[] { "query" });
         }
     }
 }
