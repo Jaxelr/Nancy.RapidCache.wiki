@@ -1,5 +1,3 @@
-# Configuring the Default Cache Store
-
 We need to provide RapidCache with an implementation of the `ICacheStore` interface to use as a repository for our cache information. By default, it uses a Concurrent Dictionary in memory, it is easily declare using the default syntax for declaration:
 
 ```c#
