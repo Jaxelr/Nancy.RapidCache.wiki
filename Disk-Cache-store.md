@@ -1,5 +1,3 @@
-# Configuring the Disk Cache Store
-
 We need to provide RapidCache with an implementation of the `ICacheStore` interface to use as a repository for our cache responses. By default, it uses a Concurrent Dictionary in memory, but we can redefine a custom store if necessary. In the case that we have defined a self hosted Nancy app, we can declare a Disk Cache Store, to use caching for caching our requests:
 
 ```c#
