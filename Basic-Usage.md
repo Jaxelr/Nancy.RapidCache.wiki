@@ -12,10 +12,12 @@ namespace MyCustomWebApp
 {
     public class ApplicationBootrapper : DefaultNancyBootstrapper
     {
-        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        protected override void ApplicationStartup
+        (TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines);
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), 
+                 ApplicationPipelines);
         }
     }
 }
@@ -80,10 +82,12 @@ namespace MyCustomWebApp
 {
     public class ApplicationBootrapper : DefaultNancyBootstrapper
     {
-        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        protected override void ApplicationStartup
+        (TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines);
-            this.EnableRapidCache(container.Resolve<IRouteResolver>(), ApplicationPipelines);
+            this.EnableRapidCache(container.Resolve<IRouteResolver>(), 
+                                  ApplicationPipelines);
             
              //Add to the pipeline the cacheable fluent methosd to all responses
              pipelines.AfterRequest.AddItemToStartOfPipeline(ConfigureCache);
@@ -91,9 +95,12 @@ namespace MyCustomWebApp
 
         private void ConfigureCache(NancyContext context)
         {
-            if (context.Response.StatusCode == HttpStatusCode.OK && context.Request.Method == "GET")
+            if (context.Response.StatusCode == HttpStatusCode.OK && 
+                (context.Request.Method == "GET" ||
+                 context.Request.Method == "HEAD" ))
             {
-                context.Response = context.Response.AsCacheable(DateTime.UtcNow.AddSeconds(30));
+                context.Response = context.Response
+                                   .AsCacheable(DateTime.UtcNow.AddSeconds(30));
             }
         }
     }
