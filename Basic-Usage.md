@@ -71,7 +71,7 @@ namespace MyCustomWebApp
 }
 ```
 
-### Caching all responses 
+## Caching all responses 
 
 Manually adding method by method the option of caching to the responses can get cumbersome very quickly, but Nancy allows us to add an item at the beginning of the pipeline to map the responses as cacheables on the bootstrapper:
 
@@ -100,4 +100,4 @@ namespace MyCustomWebApp
 }
 ```
 
-This way we avoid verbose repetition.
+This way we can avoid verbose repetition.
