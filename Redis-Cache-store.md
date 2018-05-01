@@ -1,5 +1,3 @@
-# Using Redis as a Store
-
 RapidCache also contains an implementation of Redis as a Cache Store that allows us to cache the content as part of a Redis service.
 
 It is a separate library that must be installed via nuget:
