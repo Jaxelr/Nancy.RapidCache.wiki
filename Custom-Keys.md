@@ -1,5 +1,3 @@
-# Defining custom keys for requests
-
 By default the Default Cache Generator allows you to key by certain options of the request([[See this link|Default-Keys]]), but if those weren't necessary as granular as required for your requests, Rapid.Cache allows you to extend to your needs the interface of key generator with a very simplistic interface:
 
 ``` c#
