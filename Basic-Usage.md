@@ -49,7 +49,7 @@ namespace MyCustomWebApp
 }
 ```
 
-The sample above caches the operation for 60 seconds. Noticed the usage of UtcNow instead of Datetime now, for the sake of consistency, internally the time measurement is kept with UTC. 
+The sample above caches the operation for 60 seconds. Internally, the library keeps dates on UTC format, so any date on Local time will be transformed into UTC for the sake of consistency. 
 ***
 Alternatively, you can add the AsCacheable method to the Response's Negotiator:
 
