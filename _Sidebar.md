@@ -8,5 +8,5 @@
    * [[Default Cache Store]]
    * [[Disk Cache Store]]
    * [[Redis Cache Store]]
-   * [[Memcached Cache Store]]
+   * [[Couchbase Cache Store]]
    * [[Custom Cache Store]]
