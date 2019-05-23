@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Basic Usage]]
+* [[Custom Cache Key Actions]]
 * Keys
    * [[Default Keys]]
    * [[Custom Keys]]
