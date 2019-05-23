@@ -11,6 +11,7 @@ Currently targeting netstandard 1.6 and Nancy version 2.0.
 
 * [[Home]]
 * [[Basic Usage]]
+* [[Custom Cache Key Actions]]
 * Keys
    * [[Default Keys]]
    * [[Custom Keys]]
