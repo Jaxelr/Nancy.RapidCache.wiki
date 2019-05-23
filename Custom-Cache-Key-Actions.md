@@ -74,3 +74,4 @@ this.EnableCacheRemovalKey("RemoveMe");
 
 This would transform the disable key per request to http://yoururl?removeme=true
 
+NOTE: The definition of the query string is the mechanism a
