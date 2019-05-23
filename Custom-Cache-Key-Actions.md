@@ -33,7 +33,7 @@ namespace MyCustomWebApp
 By default the query string param to be used is http://yoururl?rapidcachedisabled=true but the key value can be customized on the definition by passing a string argument for the key.
 
 ```C#
-            this.EnableCacheDisableKey("DisableMe");
+this.EnableCacheDisableKey("DisableMe");
 ```
 
 This would transform the disable key per request to http://yoururl?disableme=true.
