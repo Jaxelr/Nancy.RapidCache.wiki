@@ -33,3 +33,5 @@ namespace MyCustomWebApp
 ```
 
 Alternatively, you can provide an object `MemoryCacheOptions` which could be used to allow for a limit size of objects allowed to be incorporated into the cache. 
+
+Check the [official msdocs](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/memory?view=aspnetcore-3.1) for flexible alternatives allowed on the declaration.
