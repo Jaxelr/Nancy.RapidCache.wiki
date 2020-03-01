@@ -31,3 +31,5 @@ namespace MyCustomWebApp
     }
 }
 ```
+
+Alternatively, you can provide an object `MemoryCacheOptions` which could be used to allow for a limit size of objects allowed to be incorporated into the cache. 
