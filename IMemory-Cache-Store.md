@@ -1,1 +1,33 @@
-Documentation pending...
+RapidCache contains an implementation of an IMemoryCache as provided by the Microsoft.Abstraction.Caching.Memory library, in order to use it as part of your setup you must install it via nuget:
+
+```powershell
+Install-Package Nancy.RapidCache.IMemory
+```
+
+And include it on your declaration of stores:
+
+```c#
+using Nancy.RapidCache.Extensions;
+using Nancy.Routing;
+using Nancy.TinyIoc;
+using Nancy.Bootstrapper;
+
+namespace MyCustomWebApp
+{
+    public class ApplicationBootrapper : DefaultNancyBootstrapper
+    {
+        protected override void ApplicationStartup
+        (TinyIoCContainer container, IPipelines pipelines)
+        {
+            base.ApplicationStartup(container, pipelines);
+
+            //Declaring the Redis Cache Store explicitly.
+            this.EnableRapidCache(
+                container.Resolve<IRouteResolver>(), 
+                ApplicationPipelines, 
+                new[] { "query", "form", "accept" }, 
+                new IMemoryCacheStore());
+        }
+    }
+}
+```
