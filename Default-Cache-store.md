@@ -25,3 +25,9 @@ namespace MyCustomWebApp
 ```
 
 Performance for the default cache varies depending on the timespan established on the cache. Since this could be determined per method definition, it is recommended that you test per each type of operation and response size.
+
+## Optional Configurations
+
+The MemoryCacheStore allows to send an optional MaxSize value that will keep track of what is the max size of items allowed on the store, this is done in order to put a limit on the cap of memory usage the store can consume.
+
+_Note:_ The limit allows to remove evicted items when the limit is reached.
